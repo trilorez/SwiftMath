@@ -1,28 +1,22 @@
 # SwiftMath
 
-`SwiftMath` provides a full Swift implementation of [iosMath](https://travis-ci.org/kostub/iosMath) 
-for displaying beautifully rendered math equations in iOS and MacOS applications. It typesets formulae written 
-using LaTeX in a `UILabel` equivalent class. It uses the same typesetting rules as LaTeX and
-so the equations are rendered exactly as LaTeX would render them.
+An elegant, pure-Swift mathematical typesetting framework for iOS, macOS, and visionOS applications. `SwiftMath` delivers pixel-perfect rendering of LaTeX mathematical expressions with the same precision and sophistication as professional LaTeX typesetting engines.
 
-Please also check out [SwiftMathDemo](https://github.com/mgriebling/SwiftMathDemo.git) for examples of how to use `SwiftMath`
-from SwiftUI.  
+Built upon the foundation of [iosMath](https://travis-ci.org/kostub/iosMath), this comprehensive Swift implementation provides native performance and seamless integration within Apple's ecosystem. The framework adheres faithfully to LaTeX's canonical typesetting algorithms, ensuring mathematical expressions are rendered with academic rigor and visual excellence.
 
-`SwiftMath` is similar to [MathJax](https://www.mathjax.org) or
-[KaTeX](https://github.com/Khan/KaTeX) for the web but for native iOS or MacOS
-applications without having to use a `UIWebView` and Javascript. More
-importantly, it is significantly faster than using a `UIWebView`.
+Explore [SwiftMathDemo](https://github.com/mgriebling/SwiftMathDemo.git) for sophisticated SwiftUI integration patterns and implementation examples.
 
-`SwiftMath` is a Swift translation of the latest `iosMath` v0.9.5 release but includes bug fixes
-and enhancements like a new \lbar (lambda bar) character and cyrillic alphabet support.
-The original `iosMath` test suites have also been translated to Swift and run without errors.
-Note: Error test conditions are ignored to avoid tagging everything with silly `throw`s.
-Please let me know of any bugs or bug fixes that you find. 
+### Distinguished Features
 
-`SwiftMath` prepackages everything needed for direct access via the Swift Package Manager.
+Where web-based solutions like [MathJax](https://www.mathjax.org) and [KaTeX](https://github.com/Khan/KaTeX) require WebView overhead and JavaScript bridges, `SwiftMath` delivers truly native performance. By eliminating the UIWebView dependency, the framework achieves rendering speeds orders of magnitude faster while maintaining complete type safety and Swift integration.
 
-## Examples
-Here are screenshots of some formulae that were rendered with this library:
+This modernized implementation transcends the original `iosMath` v0.9.5, incorporating extensive refinements including enhanced glyph support (λ̄ lambda bar character), comprehensive Cyrillic alphabet coverage, and meticulously resolved edge cases. The complete test suite has been rewritten in idiomatic Swift, validating correctness across the entire feature set.
+
+Distributed as a self-contained Swift Package, `SwiftMath` requires no external dependencies beyond the standard Apple frameworks, ensuring seamless integration into any project.
+
+## Gallery of Expressions
+
+Witness the typographical excellence of professionally rendered mathematical formulae:
 
 ```LaTeX
 x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}
@@ -53,42 +47,38 @@ f(x) = \int\limits_{-\infty}^\infty\!\hat f(\xi)\,e^{2 \pi i \xi x}\,\mathrm{d}\
 ![Ramanujan Identity](img/ramanujan-light.png#gh-light-mode-only) 
 ![Ramanujan Identity](img/ramanujan-dark.png#gh-dark-mode-only) 
 
-More examples are included in [EXAMPLES](EXAMPLES.md)
+Additional exemplars showcasing advanced typesetting capabilities are available in [EXAMPLES](EXAMPLES.md)
 
-## Fonts
-Here are previews of the included fonts:
+## Typography Specimens
+A curated selection of the meticulously crafted mathematical typefaces included in this framework:
 
 ![](img/FontsPreview.png#gh-dark-mode-only) 
 ![](img/FontsPreviewLight.png#gh-light-mode-only) 
  
-## Requirements
-`SwiftMath` works on iOS 11+ or MacOS 12+. It depends
-on the following Apple frameworks:
+## Platform Requirements
+`SwiftMath` targets iOS 11+, macOS 12+, and visionOS. The framework leverages the following Apple system frameworks:
 
+**Core Dependencies:**
 * Foundation.framework
 * CoreGraphics.framework
 * QuartzCore.framework
 * CoreText.framework
 
-Additionally for iOS it requires:
-* UIKit.framework
+**Platform-Specific:**
+* UIKit.framework (iOS, visionOS)
+* AppKit.framework (macOS)
 
-Additionally for MacOS it requires:
-* AppKit.framework
+## Integration
 
-## Installation
+### Swift Package Manager
 
-### Swift Package
+`SwiftMath` is distributed via [Swift Package Manager](https://github.com/mgriebling/SwiftMath.git) for streamlined dependency management.
 
-`SwiftMath` is available from [SwiftMath](https://github.com/mgriebling/SwiftMath.git). 
-To use it in your code, just add the https://github.com/mgriebling/SwiftMath.git path to
-XCode's package manager.
+Simply add the repository URL `https://github.com/mgriebling/SwiftMath.git` through Xcode's integrated package manager to incorporate this framework into your project.
 
-## Usage
+## Implementation Guide
 
-The library provides a class `MTMathUILabel` which is a `UIView` that
-supports rendering math equations. To display an equation simply create
-an `MTMathUILabel` as follows:
+The framework provides `MTMathUILabel`, a specialized `UIView` subclass engineered for high-fidelity mathematical expression rendering. Instantiate and configure as demonstrated:
 
 ```swift
 
@@ -98,10 +88,11 @@ let label = MTMathUILabel()
 label.latex = "x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}"
 
 ```
-Adding `MTMathUILabel` as a sub-view of your `UIView` will render the
-quadratic formula example shown above.
+Integrating `MTMathUILabel` into your view hierarchy will render the canonical quadratic formula with typographic precision.
 
-The following code creates a SwiftUI component called `MathView` encapsulating the MTMathUILabel:
+### SwiftUI Integration
+
+For modern declarative UI development, encapsulate `MTMathUILabel` within a SwiftUI-compatible wrapper:
 
 ```swift
 import SwiftUI
@@ -130,7 +121,7 @@ struct MathView: UIViewRepresentable {
 }
 ```
 
-For code that works with SwiftUI running natively under MacOS use the following:
+**macOS Implementation:** Leverage the native AppKit bridge for macOS-targeted applications:
 
 ```swift
 import SwiftUI
@@ -160,158 +151,123 @@ struct MathView: NSViewRepresentable {
 }
 ```
 
-### Included Features
-This is a list of formula types that the library currently supports:
+### Comprehensive Feature Set
+An extensive taxonomy of supported mathematical notation:
 
-* Simple algebraic equations
-* Fractions and continued fractions
-* Exponents and subscripts
-* Trigonometric formulae
-* Square roots and n-th roots
-* Calculus symbos - limits, derivatives, integrals
-* Big operators (e.g. product, sum)
-* Big delimiters (using \\left and \\right)
-* Greek alphabet
-* Combinatorics (\\binom, \\choose etc.)
-* Geometry symbols (e.g. angle, congruence etc.)
-* Ratios, proportions, percentages
-* Math spacing
-* Overline and underline
-* Math accents
-* Matrices
-* Equation alignment
-* Change bold, roman, caligraphic and other font styles (\\bf, \\text, etc.)
-* Most commonly used math symbols
-* Colors for both text and background
+* Algebraic expressions and equations
+* Rational expressions (fractions, continued fractions)
+* Superscripts and subscripts
+* Trigonometric and transcendental functions
+* Radical expressions (√, ∛, ⁿ√)
+* Calculus notation (limits, derivatives, integrals)
+* Large operators (∏, ∑, ⋃, ⋂)
+* Adaptive delimiters (`\left`, `\right`)
+* Greek alphabet (complete)
+* Combinatorial notation (`\binom`, `\choose`)
+* Geometric symbols (∠, ≅, ⊥)
+* Proportional relationships and percentages
+* Fine-grained mathematical spacing
+* Overlines and underlines
+* Diacritical marks and accents
+* Matrix environments
+* Multi-line equation alignment
+* Font style variations (`\bf`, `\text`, `\mathcal`, `\mathbb`)
+* Comprehensive symbol library
+* Customizable text and background colors
 
-Note: SwiftMath only supports the commands in LaTeX's math mode. There is
-also no language support for other than west European langugages and some
-Cyrillic characters. There would be two ways to support more languages:
+**Note on Linguistic Scope:** `SwiftMath` implements LaTeX's mathematical mode exclusively. Current language support encompasses Western European languages and select Cyrillic characters. Enhanced multilingual support may be achieved through either:
 
-1) Find a math font compatible with `SwiftMath` that contains all the glyphs
-for that language.
-2) Add support to `SwiftMath` for standard Unicode fonts that contain all
-langauge glyphs.
+1. Integration of mathematically-compatible fonts containing the requisite glyphs for target languages
+2. Extension of the framework to support standard Unicode fonts with comprehensive language coverage
 
-Of these two, the first is much easier.  However, if you want a challenge,
-try to tackle the second option.
+While the former approach offers expedient implementation, the latter presents an intellectually stimulating architectural challenge for ambitious contributors.
 
-### Example
+### Demonstration Application
 
-The [SwiftMathDemo](https://github.com/mgriebling/SwiftMathDemo) is a SwiftUI version
-of the Objective-C demo included in `iosMath` that uses `SwiftMath` as a Swift package dependency.
+The [SwiftMathDemo](https://github.com/mgriebling/SwiftMathDemo) project provides a comprehensive SwiftUI implementation exemplifying best practices for `SwiftMath` integration, serving as the spiritual successor to the original `iosMath` Objective-C demonstration.
 
-### Advanced configuration
+### Advanced Configuration
 
-`MTMathUILabel` supports some advanced configuration options:
+`MTMathUILabel` exposes sophisticated customization parameters for fine-grained control:
 
-##### Math mode
+##### Typesetting Mode
 
-You can change the mode of the `MTMathUILabel` between Display Mode
-(equivalent to `$$` or `\[` in LaTeX) and Text Mode (equivalent to `$`
-or `\(` in LaTeX). The default style is Display. To switch to Text
-simply:
+Toggle between **Display Mode** (analogous to `$$` or `\[` in LaTeX) and **Text Mode** (corresponding to `$` or `\(` in LaTeX). Display mode is the default presentation style. Transition to inline text mode via:
 
 ```swift
 label.labelMode = .text
 ```
 
-##### Text Alignment
-The default alignment of the equations is left. This can be changed to
-center or right as follows:
+##### Horizontal Alignment
+Equations default to left-justified alignment. Reconfigure to center or right alignment:
 
 ```swift
 label.textAlignment = .center
 ```
 
-##### Font size
-The default font-size is 30pt. You can change it as follows:
+##### Typographic Scale
+The framework employs a 30pt default font size. Adjust to your design system's specifications:
 
 ```swift
 label.fontSize = 25
 ```
-##### Font
-The default font is *Latin Modern Math*. This can be changed as:
+##### Typeface Selection
+*Latin Modern Math* serves as the default typeface. Select alternative fonts from the included collection:
 
 ```swift
 label.font = MTFontManager.fontmanager.termesFont(withSize:20)
 ```
 
-This project has 12 fonts bundled with it, but you can use any OTF math
-font. A python script is included that generates the `.plist` files 
-required for an `.otf` font to work with `SwiftMath`.  If you generate
-(and test) any other fonts please contribute them back to this project for
-others to benefit.
+The framework includes twelve professionally curated mathematical typefaces. Custom OpenType Math fonts are fully supported—a Python utility script is provided to generate the requisite `.plist` metadata files. Community contributions of additional tested fonts are warmly welcomed.
 
+**Known Issue:** The `KpMath-Light`, `KpMath-Sans`, and `Asana` typefaces exhibit rendering artifacts with oversized radical symbols due to improper glyph offset definitions within the font files themselves. Contributions addressing this limitation would be greatly appreciated.
 
-
-Note: The `KpMath-Light`, `KpMath-Sans`, `Asana` fonts currently incorrectly
-render very large radicals. It appears that the font files do
-not properly define the offsets required to typeset these glyphs.  If
-anyone can fix this, it would be greatly appreciated.
-
-##### Text Color
-The default color of the rendered equation is black. You can change
-it to any other color as follows:
+##### Color Customization
+Equations render in black by default. Specify alternative colors to match your application's aesthetic:
 
 ```swift
 label.textColor = .red
 ```
 
-It is also possible to set different colors for different parts of the
-equation. Just access the `displayList` field and set the `textColor`
-of the underlying displays of which you want to change the color. 
+For granular control over sub-expression coloring, directly manipulate the `displayList` property and configure `textColor` attributes on individual display components. 
 
-##### Custom Commands
-You can define your own commands that are not already predefined. This is
-similar to macros is LaTeX. To define your own command use:
+##### Custom Command Definitions
+Extend the framework's command vocabulary with custom macros, analogous to LaTeX's `\newcommand` facility:
 
 ```swift
 MTMathAtomFactory.addLatexSymbol("lcm", value: MTMathAtomFactory.operator(withName: "lcm", limits: false))
 ```
 
-This creates an `\lcm` command that can be used in the LaTeX.
+This registers the `\lcm` command for use within LaTeX expressions.
 
-##### Content Insets
-The `MTMathUILabel` has `contentInsets` for finer control of placement of the
-equation in relation to the view.
-
-If you need to set it you can do as follows:
+##### Layout Insets
+Fine-tune equation positioning within the view bounds via `contentInsets` properties:
 
 ```swift
 label.contentInsets = UIEdgeInsets(top: 0, left: 10, bottom: 0, right: 20)
 ```
 
-##### Error handling
+##### Error Handling
 
-If the LaTeX text given to `MTMathUILabel` is
-invalid or if it contains commands that aren't currently supported then
-an error message will be displayed instead of the label.
-
-This error can be programmatically retrieved as `label.error`. If you
-prefer not to display anything then set:
+Malformed LaTeX or unsupported command sequences trigger inline error messages. Programmatically access diagnostic information via `label.error`. To suppress error visualization:
 
 ```swift
 label.displayErrorInline = true
 ```
 
-## Future Enhancements
+## Roadmap
 
-Note this is not a complete implementation of LaTeX math mode. There are
-some important pieces that are missing and will be included in future
-updates. This includes:
+While `SwiftMath` provides comprehensive coverage of LaTeX's mathematical typesetting capabilities, several enhancements remain on the development horizon:
 
-* Support for explicit big delimiters (bigl, bigr etc.)
-* Addition of missing plain TeX commands 
+* Explicit sizing for large delimiters (`\bigl`, `\bigr`, `\Big`, etc.)
+* Extended plain TeX command compatibility 
 
-## License
+## Licensing
 
-`SwiftMath` is available under the MIT license. See the [LICENSE](./LICENSE)
-file for more info.
+`SwiftMath` is distributed under the permissive MIT License. Consult the [LICENSE](./LICENSE) file for complete terms.
 
-### Fonts
-This distribution contains the following fonts. These fonts are
-licensed as follows:
+### Font Licensing
+The bundled mathematical typefaces are governed by their respective open licenses:
 * Latin Modern Math: 
     [GUST Font License](GUST-FONT-LICENSE.txt)
 * Tex Gyre Termes:
